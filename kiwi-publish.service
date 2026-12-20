@@ -1,0 +1,13 @@
+[Unit]
+Description=Publish signed AppShelf releases to Kiwi Repo
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/kiwi-repo/publisher.conf
+Environment=GH_PROMPT_DISABLED=1 GIT_TERMINAL_PROMPT=0
+Environment=PATH=/usr/bin:/bin:/home/linuxbrew/.linuxbrew/bin
+ExecStart=/usr/bin/python3 -I -B %h/.local/libexec/kiwi-repo/publish.py --publish
+UMask=0077
+TimeoutStartSec=10min
+NoNewPrivileges=yes

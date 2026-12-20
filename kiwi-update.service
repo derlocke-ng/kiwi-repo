@@ -1,0 +1,9 @@
+[Unit]
+Description=Apply stable AppShelf updates from Kiwi Repo
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecCondition=/bin/sh -c 'test "$$(/usr/bin/flatpak info --user --show-origin io.github.derlocke_ng.AppShelf//stable)" = kiwi'
+ExecStart=/usr/bin/flatpak update --user --noninteractive --no-related --no-deps app/io.github.derlocke_ng.AppShelf/x86_64/stable
+TimeoutStartSec=10min

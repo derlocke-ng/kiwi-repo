@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for stable AppShelf releases to publish to Kiwi Repo
+
+[Timer]
+OnCalendar=hourly
+OnStartupSec=4min
+RandomizedDelaySec=3min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

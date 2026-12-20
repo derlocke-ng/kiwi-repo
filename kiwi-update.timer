@@ -1,0 +1,11 @@
+[Unit]
+Description=Check Kiwi Repo for AppShelf updates every hour
+
+[Timer]
+OnCalendar=*-*-* *:20:00
+OnStartupSec=10min
+RandomizedDelaySec=3min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.key
+*.gpg
+*.asc
+*.rev
+*.flatpak
+*.flatpakrepo
+*.flatpakref
+/gnupg/
+/public/
+/repo/
