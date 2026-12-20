@@ -186,10 +186,10 @@
 
     <section aria-labelledby="setup">
       <h2 id="setup">Terminal setup</h2>
-      <p>With Flatpak installed, run these commands to add Kiwi Repo and install AppShelf for your account.</p>
+      <p>These commands add Kiwi Repo and install AppShelf for all accounts. For your account only, replace <code>--system</code> with <code>--user</code> in every command.</p>
       <div class="terminal">
-        <div class="snippet" data-label="add repository command"><code>flatpak remote-add --user --if-not-exists kiwi https://derlocke-ng.github.io/kiwi-repo/kiwi.flatpakrepo</code></div>
-        <div class="snippet" data-label="install command"><code>flatpak install --user kiwi io.github.derlocke_ng.AppShelf</code></div>
+        <div class="snippet" data-label="add repository command"><code>flatpak remote-add --system --if-not-exists kiwi https://derlocke-ng.github.io/kiwi-repo/kiwi.flatpakrepo</code></div>
+        <div class="snippet" data-label="install command"><code>flatpak install --system kiwi io.github.derlocke_ng.AppShelf</code></div>
       </div>
       <details>
         <summary>Missing the GNOME 50 runtime?</summary>
@@ -200,9 +200,13 @@
       </details>
       <details>
         <summary>Already installed AppShelf from a GitHub bundle?</summary>
-        <p>To switch your user installation to Kiwi Repo, add the repository with the first command above. Then use this command in place of the second one.</p>
+        <p>Close AppShelf and check where it’s installed. Use <code>--system</code> for a system installation or <code>--user</code> for a user installation.</p>
         <div class="terminal">
-          <div class="snippet" data-label="reinstall command"><code>flatpak install --user --reinstall kiwi io.github.derlocke_ng.AppShelf</code></div>
+          <div class="snippet" data-label="installation check"><code>flatpak list --app --columns=application,version,origin,installation | grep -F io.github.derlocke_ng.AppShelf</code></div>
+        </div>
+        <p>When Kiwi offers your version or newer, add the repository with the first command above, then switch sources with this command.</p>
+        <div class="terminal">
+          <div class="snippet" data-label="reinstall command"><code>flatpak install --system --reinstall kiwi io.github.derlocke_ng.AppShelf</code></div>
         </div>
       </details>
     </section>
@@ -211,7 +215,7 @@
       <h2 id="updates">Updates</h2>
       <p>Automatic Flatpak updates depend on your desktop and its settings. You can update AppShelf manually at any time.</p>
       <div class="terminal">
-        <div class="snippet" data-label="update command"><code>flatpak update --user io.github.derlocke_ng.AppShelf</code></div>
+        <div class="snippet" data-label="update command"><code>flatpak update --system io.github.derlocke_ng.AppShelf</code></div>
       </div>
     </section>
   </main>

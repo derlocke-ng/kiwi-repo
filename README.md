@@ -6,10 +6,10 @@ A signed Flatpak repository for Linux, maintained by [derlocke-ng](https://githu
 
 ## Install
 
-Open the repository file in your software center and then open the AppShelf installer. To use a terminal instead, add the remote for your account.
+Open the repository file in your software center and then open the AppShelf installer. The terminal instructions below add Kiwi Repo and install AppShelf for all accounts. For your account only, replace `--system` with `--user` in the Flatpak commands.
 
 ```sh
-flatpak remote-add --user --if-not-exists kiwi https://derlocke-ng.github.io/kiwi-repo/kiwi.flatpakrepo
+flatpak remote-add --system --if-not-exists kiwi https://derlocke-ng.github.io/kiwi-repo/kiwi.flatpakrepo
 ```
 
 If you need the GNOME 50 runtime, run `flatpak install flathub org.gnome.Platform//50`. The runtime works independently of your desktop version. AppShelf uses [host file and command access](https://github.com/derlocke-ng/appshelf#build-from-source) to manage and launch your AppImages.
@@ -17,16 +17,22 @@ If you need the GNOME 50 runtime, run `flatpak install flathub org.gnome.Platfor
 **New installation**
 
 ```sh
-flatpak install --user kiwi io.github.derlocke_ng.AppShelf
+flatpak install --system kiwi io.github.derlocke_ng.AppShelf
 ```
 
-**Switch an existing user installation from a GitHub bundle**
+**Switch from a GitHub bundle**
 
-Close AppShelf after any active downloads finish. Add the remote as above, then switch sources. The application ID stays the same, so AppShelf continues using your existing preferences and update sources.
+Close AppShelf after any active downloads finish. Check where it’s installed before adding the remote.
 
 ```sh
-flatpak install --user --reinstall kiwi io.github.derlocke_ng.AppShelf
-flatpak info --user --show-origin io.github.derlocke_ng.AppShelf
+flatpak list --app --columns=application,version,origin,installation | grep -F io.github.derlocke_ng.AppShelf
+```
+
+Once Kiwi offers your version or newer, add the remote as above and switch sources. Use `--user` throughout for an existing user installation. Your preferences and AppImage update sources stay in place.
+
+```sh
+flatpak install --system --reinstall kiwi io.github.derlocke_ng.AppShelf
+flatpak info --system --show-origin io.github.derlocke_ng.AppShelf
 ```
 
 The last command should print `kiwi`.
@@ -36,10 +42,10 @@ The last command should print `kiwi`.
 Your desktop can apply these updates if automatic Flatpak updates are enabled. You can also check manually.
 
 ```sh
-flatpak update --user io.github.derlocke_ng.AppShelf
+flatpak update --system io.github.derlocke_ng.AppShelf
 ```
 
-On a systemd desktop without automatic updates, the optional user timer checks once an hour while you are logged in. It skips AppShelf if the installed copy comes from a different remote. These commands run from a checkout of this repository after you review the two unit files.
+For **per-user installations only**, the optional systemd timer checks once an hour while you are logged in. It skips AppShelf if the installed copy comes from a different remote. If your desktop already updates Flatpaks automatically, you can skip this step. Otherwise, review the two unit files and run these commands from a checkout of this repository.
 
 ```sh
 install -Dm644 kiwi-update.service kiwi-update.timer -t ~/.config/systemd/user/
